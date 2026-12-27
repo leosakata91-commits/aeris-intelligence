@@ -20,7 +20,7 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="SHOPFLOW · 零售经营工作台", lifespan=lifespan)
+app = FastAPI(title="商序 ShopFlow Labs · 经营决策工作台", lifespan=lifespan)
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
 )

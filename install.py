@@ -1,4 +1,4 @@
-"""Build a private runnable workspace from the user's matching local Voyager archive."""
+"""Install ShopFlow into a fresh local Voyager workspace."""
 
 import argparse
 from hashlib import sha256
@@ -48,6 +48,40 @@ def dependencies(root):
         "registry.npmjs.org",
         multiple=True,
     )
+
+
+def configure_demo(root):
+    """Customize the bundled demo seed only. Never touch a running store or database."""
+    seed = root / "backend/voyager/seed.py"
+    prefix = "'id':'merchant-main','name':'"
+    original = seed.read_text(encoding="utf-8").split(prefix, 1)[1].split("'", 1)[0]
+    if not original or len(original) > 32:
+        raise ValueError("Unexpected merchant identity")
+    merchant = "leo"
+    replace(seed, prefix + original + "'", prefix + merchant + "'")
+    replace(seed, original + "的", merchant + "的", multiple=True)
+    replace(root / "frontend/src/App.tsx", f'|| "{original}";', f'|| "{merchant}";')
+    replace(
+        root / "backend/voyager/domain/opportunity_seed.py",
+        f"投影到{original}的商家商品",
+        "投影到当前商家的商品",
+    )
+    knowledge = root / "data/merchant-knowledge"
+    replace(
+        knowledge / "evaluation-cases.json", original + "的店铺", merchant + "的店铺"
+    )
+    replace(
+        knowledge / "manifest.json", f'"{original}"', f'"{merchant}"', multiple=True
+    )
+    replace(
+        root / "README.md",
+        f'"{original}"是当前工作空间的商家名称',
+        f"示例商家为 {merchant}",
+    )
+    # Keep shop-specific prompts aligned with the fixture, without changing test logic.
+    for name in ("test_answer_operational_validation.py", "test_merchant_intent.py"):
+        path = root / "backend/tests" / name
+        replace(path, original + "的", merchant + "的", multiple=True)
 
 
 def integrate(root):
@@ -132,6 +166,7 @@ def build(archive, destination):
         root = Path(tmp) / "voyager-agent-main"
         dependencies(root)
         integrate(root)
+        configure_demo(root)
         for name in (
             "verify_host.py",
             "check.sh",
