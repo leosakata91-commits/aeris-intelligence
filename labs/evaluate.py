@@ -84,7 +84,7 @@ def exhaustive(n=100):
 if __name__ == "__main__":
     with (
         TemporaryDirectory() as tmp,
-        patch.dict(os.environ, AERIS_DB=tmp + "/sandbox.db"),
+        patch.dict(os.environ, SHOPFLOW_DB=tmp + "/sandbox.db"),
     ):
         initialize()
         with session() as db:

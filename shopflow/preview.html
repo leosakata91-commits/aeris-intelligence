@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>商序 ShopFlow · 履约试算</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f4f6f5;
+      color: #172f35;
+      margin: 0;
+      font:
+        14px/1.6 system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid #dce3e2;
+    }
+    main,
+    nav {
+      max-width: 1060px;
+      margin: auto;
+      padding: 0 24px;
+    }
+    nav,
+    .heading,
+    .bar,
+    .controls,
+    .legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      height: 68px;
+    }
+    strong {
+      font-size: 19px;
+      letter-spacing: -0.6px;
+    }
+    .logo {
+      display: inline-grid;
+      vertical-align: middle;
+      place-items: center;
+      background: #0d6256;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      margin-right: 10px;
+    }
+    small,
+    footer,
+    .desc {
+      color: #597074;
+      font-size: 13px;
+    }
+    .heading {
+      margin: 34px 0 20px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 27px;
+      letter-spacing: -0.5px;
+    }
+    h2 {
+      font-size: 17px;
+    }
+    label {
+      font-size: 12px;
+      color: #557171;
+    }
+    select,
+    button {
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+      border: 1px solid #d6e0de;
+      border-radius: 7px;
+      background: white;
+    }
+    select {
+      display: block;
+      color: #163432;
+      font-size: 14px;
+      margin-top: 4px;
+      padding: 9px 12px;
+    }
+    .summary {
+      background: linear-gradient(109deg, #13343b, #0c534b);
+      border-radius: 16px;
+      color: white;
+      padding: 22px 26px;
+    }
+    .summary .bar {
+      color: #c3e9df;
+    }
+    .legend {
+      gap: 5px;
+      background: #082b2f70;
+      border-radius: 10px;
+      padding: 4px;
+    }
+    button {
+      padding: 6px 14px;
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+    }
+    button[aria-pressed="true"] {
+      background: #b4f3d3;
+      color: #103337;
+      font-weight: 650;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      padding: 18px 0 10px;
+      color: #c0dbd8;
+    }
+    .stats b {
+      display: block;
+      font-size: 36px;
+      line-height: 1.25;
+      color: white;
+      font-weight: 560;
+      font-variant-numeric: tabular-nums;
+    }
+    #note {
+      padding-top: 14px;
+      border-top: 1px solid #ffffff30;
+      color: #d3efe9;
+      font-size: 13px;
+    }
+    .card {
+      margin-top: 20px;
+      border: 1px solid #dbe4e3;
+      border-radius: 14px;
+      background: white;
+      overflow: hidden;
+    }
+    .card .bar {
+      padding: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th,
+    td {
+      padding: 12px 20px;
+      border-top: 1px solid #edf0ef;
+    }
+    th {
+      font-weight: 500;
+      background: #f8fafa;
+      color: #657b80;
+      font-size: 13px;
+    }
+    td:first-child {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    td:last-child {
+      font-size: 13px;
+      color: #587074;
+    }
+    mark {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .covered {
+      background: #e0f4eb;
+      color: #06674a;
+    }
+    .short {
+      background: #ffebe3;
+      color: #ad3f1b;
+    }
+    .verify {
+      background: #fdf1d8;
+      color: #805600;
+    }
+    footer {
+      padding: 18px 0 32px;
+    }
+    @media (max-width: 760px) {
+      main,
+      nav {
+        padding: 0 14px;
+      }
+      .heading {
+        margin-top: 22px;
+      }
+      .summary {
+        padding: 18px;
+      }
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .stats b {
+        font-size: 28px;
+      }
+      nav small {
+        font-size: 12px;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        border-top: 1px solid #e5ebe9;
+        padding: 10px 15px;
+        gap: 4px 12px;
+      }
+      td {
+        border: 0;
+        padding: 0;
+        font-size: 13px;
+      }
+      td:nth-child(3),
+      td:last-child {
+        grid-column: span 2;
+      }
+      td:nth-child(4) {
+        grid-area: 1 / 3;
+      }
+      td:last-child {
+        grid-column: 1/-1;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <strong
+        ><span class="logo"
+          ><svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="3"
+            stroke-linecap="round"
+          >
+            <path d="M5 12L12 5H19" stroke="#c1ffdd" />
+            <path d="M5 19H12L19 12" stroke="white" /></svg></span
+        >商序 ShopFlow</strong
+      ><small>经营工作台　/　离线演示</small>
+    </nav>
+  </header>
+  <main>
+    <div class="heading">
+      <div>
+        <h1>履约优先级</h1>
+        <p class="desc">模拟时点　2026 年 12 月 27 日 09:00 · 北京时间</p>
+      </div>
+      <div class="controls">
+        <label
+          >店铺范围<select id="scope">
+            <option value="all">全部店铺</option>
+          </select></label
+        >
+        <label
+          >临期阈值<select id="hours">
+            <option value="6">6 小时内</option>
+            <option value="12" selected>12 小时内</option>
+            <option value="24">24 小时内</option>
+            <option value="48">48 小时内</option>
+          </select></label
+        >
+      </div>
+    </div>
+    <section class="summary">
+      <div class="bar">
+        <h2>主仓可用库存</h2>
+        <div class="legend">
+          <button data-rate="100">当前</button
+          ><button data-rate="50">剩余 50%</button
+          ><button data-rate="10">剩余 10%</button>
+        </div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div>临期及逾期<b id="urgent"></b></div>
+        <div>资料待核实<b id="verify"></b></div>
+        <div>库存有缺口<b id="short"></b></div>
+        <div>库存可覆盖<b id="covered"></b></div>
+      </div>
+      <p id="note"></p>
+    </section>
+    <section class="card">
+      <div class="bar">
+        <h2 id="title">订单明细</h2>
+        <span class="desc">优先展示临期异常 · 未锁定库存</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>订单号</th>
+            <th>店铺</th>
+            <th>发货截止</th>
+            <th>试算结果</th>
+            <th>判断依据</th>
+          </tr>
+        </thead>
+        <tbody id="items"></tbody>
+      </table>
+    </section>
+    <footer>
+      数据来自虚构订单，未连接店铺。按发货截止时间逐单检查，整单有缺口时保留可用库存。单店只计所选店铺需求，各店结果不能相加。临期标记可与其他状态重叠。
+    </footer>
+  </main>
+  <script>
+    const data = /*DATA*/ null;
+    const el = (id) => document.getElementById(id);
+    const names = { verify: "待核实", short: "有缺口", covered: "可覆盖" };
+    const fmt = new Intl.DateTimeFormat("zh-CN", {
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Shanghai",
+      hourCycle: "h23",
+    });
+    let rate = "100";
+    function render() {
+      const view =
+        data.views[[el("scope").value, el("hours").value, rate].join("/")];
+      for (const b of document.querySelectorAll("button"))
+        b.setAttribute("aria-pressed", String(b.dataset.rate === rate));
+      for (const [k, n] of Object.entries(view.summary)) el(k).textContent = n;
+      el("urgent").textContent = view.urgent;
+      el("note").textContent =
+        (rate === "100" ? "基准试算" : "压力试算") +
+        "　·　剔除预留与隔离后，旅行包 BAG 可用 " +
+        Math.floor((12 * rate) / 100) +
+        " 件，水杯 CUP 可用 " +
+        Math.floor((40 * rate) / 100) +
+        " 件。";
+      el("title").textContent = "待处理订单 · " + view.total + " 单";
+      el("items").replaceChildren();
+      for (const row of view.items) {
+        const tr = document.createElement("tr");
+        const cell = (txt) => {
+          const td = tr.insertCell();
+          td.textContent = txt;
+          return td;
+        };
+        cell(row.order);
+        cell(data.shops[row.shop]);
+        cell(
+          fmt.format(new Date(row.due)) +
+            (row.late ? " · 已逾期" : row.urgent ? " · 临期" : ""),
+        );
+        const tag = document.createElement("mark");
+        tag.className = row.kind;
+        tag.textContent = names[row.kind];
+        cell("").append(tag);
+        cell(
+          row.reasons.join("、") ||
+            Object.entries(row.shortage)
+              .map(([k, v]) => k + " 缺 " + v + " 件")
+              .join("、") ||
+            "整单库存充足",
+        );
+        el("items").append(tr);
+      }
+    }
+    if (data) {
+      for (const [id, name] of Object.entries(data.shops))
+        el("scope").add(new Option(name, id));
+      for (const b of document.querySelectorAll("button"))
+        b.onclick = () => {
+          rate = b.dataset.rate;
+          render();
+        };
+      for (const s of document.querySelectorAll("select")) s.onchange = render;
+      render();
+    } else
+      el("note").textContent =
+        "请先运行 python demo.py --html ShopFlow.html，再打开生成的文件。";
+  </script>
+</html>

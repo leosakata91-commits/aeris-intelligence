@@ -31,7 +31,7 @@ def rules(question):
 
 
 def enabled():
-    return all(os.getenv("AERIS_" + x) for x in ("MODEL", "URL", "KEY"))
+    return all(os.getenv("SHOPFLOW_" + x) for x in ("MODEL", "URL", "KEY"))
 
 
 def route(question):
@@ -45,11 +45,11 @@ def route(question):
     }
     try:
         res = httpx.post(
-            os.environ["AERIS_URL"],
+            os.environ["SHOPFLOW_URL"],
             timeout=12,
-            headers={"Authorization": "Bearer " + os.environ["AERIS_KEY"]},
+            headers={"Authorization": "Bearer " + os.environ["SHOPFLOW_KEY"]},
             json={
-                "model": os.environ["AERIS_MODEL"],
+                "model": os.environ["SHOPFLOW_MODEL"],
                 "messages": [{"role": "user", "content": question}],
                 "tools": [{"type": "function", "function": tool}],
                 "tool_choice": "auto",

@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS audit(
 
 @contextmanager
 def session(write=False):
-    db = sqlite3.connect(os.getenv("AERIS_DB", "demo.db"), timeout=10)
+    db = sqlite3.connect(os.getenv("SHOPFLOW_DB", "demo.db"), timeout=10)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys=ON")
     try:

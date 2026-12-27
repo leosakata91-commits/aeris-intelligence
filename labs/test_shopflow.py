@@ -21,7 +21,7 @@ class Sandbox(unittest.TestCase):
     def setUp(self):
         tmp = self.enterContext(tempfile.TemporaryDirectory())
         self.enterContext(
-            patch.dict(os.environ, AERIS_DB=tmp + "/test.db", AERIS_KEY="")
+            patch.dict(os.environ, SHOPFLOW_DB=tmp + "/test.db", SHOPFLOW_KEY="")
         )
         self.client = self.enterContext(TestClient(app))
         self.query = {"days": 7, "budget": 20000}
@@ -182,9 +182,9 @@ class Contracts(unittest.TestCase):
         with (
             patch.dict(
                 os.environ,
-                AERIS_KEY="stub",
-                AERIS_URL="https://example.invalid",
-                AERIS_MODEL="mock",
+                SHOPFLOW_KEY="stub",
+                SHOPFLOW_URL="https://example.invalid",
+                SHOPFLOW_MODEL="mock",
             ),
             patch.object(httpx, "post", return_value=response),
         ):

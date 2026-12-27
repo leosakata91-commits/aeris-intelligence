@@ -1,0 +1,21 @@
+{
+  "checkpoint": true,
+  "distinct_receipts": true,
+  "forks": 2,
+  "model": "scripted",
+  "outcomes": {
+    "10": {
+      "covered": 4,
+      "short": 2,
+      "verify": 0
+    },
+    "100": {
+      "covered": 6,
+      "short": 0,
+      "verify": 0
+    }
+  },
+  "read_only": true,
+  "result": "completed",
+  "tool": "scan_fulfillment"
+}
