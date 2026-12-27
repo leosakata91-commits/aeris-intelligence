@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="UTF-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>AERIS · 经营决策工作台</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <header>
+    <div class="wrap row">
+      <strong
+        ><svg viewBox="0 0 36 36" width="31" height="31">
+          <rect width="36" height="36" rx="10" fill="#236452" />
+          <path d="M7 25 17 8h3l9 17h-5l-6-11-6 11z" fill="#fff" />
+          <circle cx="18" cy="24" r="2.6" fill="#dbf084" /></svg
+        >AERIS</strong
+      >
+      <nav>
+        <a href="#overview">经营概览</a><a href="#inventory">库存预测</a
+        ><a href="#buy">补货审批</a>
+      </nav>
+      <span class="badge">模拟门店 · 上海</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row" id="heading">
+      <div>
+        <small>OPERATIONS &nbsp; / &nbsp; 01</small>
+        <h1>经营概览</h1>
+      </div>
+      <div class="controls">
+        <span id="date"></span
+        ><select id="days" aria-label="分析周期">
+          <option value="7">近 7 天</option>
+          <option value="14">近 14 天</option>
+          <option value="28">近 28 天</option>
+        </select>
+      </div>
+    </div>
+    <div id="stats"></div>
+    <section id="overview">
+      <div class="split">
+        <article>
+          <div class="row">
+            <h2>净销售额趋势</h2>
+            <span class="legend">● 本期　<span>┄ 上期</span></span>
+          </div>
+          <div id="chart"></div>
+        </article>
+        <article class="agent">
+          <div class="row">
+            <h2>✦　经营助手</h2>
+            <small id="mode"></small>
+          </div>
+          <div id="answer" aria-live="polite">
+            选择问题查看分析依据，或输入你想了解的经营问题。查询只读取当前全店数据。
+          </div>
+          <div id="prompts">
+            <button>销售额为什么下降？</button><button>哪些商品会缺货？</button
+            ><button>如何补货？</button>
+          </div>
+          <form id="chat">
+            <input
+              id="question"
+              placeholder="询问当前周期或预算…"
+              required
+              maxlength="240"
+              aria-label="问题"
+            /><button aria-label="发送">↑</button>
+          </form>
+        </article>
+      </div>
+      <article>
+        <div class="row">
+          <h2>商品贡献拆解</h2>
+          <span>按支付日归集 · 单位 元</span>
+        </div>
+        <div id="change"></div>
+        <details>
+          <summary>查看全部明细与核算口径</summary>
+          <p>
+            净销售额 = 已支付金额 −
+            对应订单的成功退款。多次退款先合并，同一订单只计一次。贡献为各商品本期与上期的净销售额差值，不代表变动原因。
+          </p>
+          <div id="all"></div>
+        </details>
+      </article>
+    </section>
+    <section id="inventory" hidden>
+      <article>
+        <div class="row">
+          <h2>库存覆盖与预测</h2>
+          <button id="sale">模拟销售</button>
+        </div>
+        <p>
+          按可售天数排序。橙色表示仅凭现货无法覆盖交期内需求。点击商品查看两种方法的回测误差。
+        </p>
+        <div id="stock" class="scroll"></div>
+      </article>
+    </section>
+    <section id="buy" hidden>
+      <div class="split">
+        <article>
+          <h2>预算分配</h2>
+          <p>
+            按整批采购，最大化预测缺口内的标价毛利。预算按单笔申请计算，超出缺口的件数不计收益。
+          </p>
+          <form id="calc">
+            <label
+              >单笔预算（元）
+              <input
+                id="budget"
+                type="number"
+                value="20000"
+                min="0"
+                max="100000"
+                required /></label
+            ><button>重新计算</button>
+          </form>
+          <div id="plan"></div>
+          <button id="submit">发起补货申请</button>
+        </article>
+        <article>
+          <div class="row">
+            <h2>采购审批</h2>
+            <a href="/api/audit" target="_blank">审计记录 ↗</a>
+          </div>
+          <p>通过后增加在途，模拟收货后转为现货。所有操作仅写本地数据库。</p>
+          <div id="history"></div>
+        </article>
+      </div>
+    </section>
+    <footer class="row">
+      <span>AERIS　/　模拟数据 · 单店工作台</span
+      ><a href="/docs" target="_blank">接口文档 ↗</a>
+    </footer>
+  </main>
+  <dialog>
+    <button class="close" onclick="this.parentElement.close()">×</button>
+    <div id="modal"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script src="/static/ui.js"></script>
+</html>

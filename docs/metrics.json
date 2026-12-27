@@ -1,0 +1,14 @@
+{
+  "orders": 15153,
+  "refund_rows": 1881,
+  "multi_success": 362,
+  "windows_checked": 6,
+  "sku_week_folds": 48,
+  "wape_percent": {
+    "mean14": 10.5,
+    "weekday": 12.3
+  },
+  "weekly_net_fen": 17768033,
+  "spend_yuan": 20000,
+  "brute_force_cases": 100
+}
